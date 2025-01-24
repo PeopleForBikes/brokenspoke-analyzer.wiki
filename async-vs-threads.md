@@ -17,6 +17,18 @@ hyperfine \
 'git checkout {ref}; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670'
 ```
 
+```bash
+uv run bna prepare all "united states" "santa rosa" "new mexico" 3570670 && \
+hyperfine \
+--runs 1 \
+--export-markdown async-vs-threads.md \
+--reference \
+'git checkout with-1-core; uv run bna run-with compose "united states" "santa rosa" "new mexico" 0423620' \
+-L ref with-threads,with-asyncio,with-8-cores,with-threads-8-cores,with-asyncio-8-cores \
+-n {ref} \
+'git checkout {ref}; uv run bna run-with compose "united states" "santa rosa" "new mexico" 0423620'
+```
+
 ## Benchmarks - Database w/ 1 vCPU
 
 ### Santa Rosa, New Mexico, United States
