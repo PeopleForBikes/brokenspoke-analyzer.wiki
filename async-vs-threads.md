@@ -26,8 +26,8 @@ hyperfine \
 ```
 
 git checkout main; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670 ran
-* 1.11 times faster than async
-* 1.33 times faster than threads
+- 1.11 times faster than async
+- 1.33 times faster than threads
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
@@ -41,6 +41,17 @@ git checkout main; uv run bna run-with compose "united states" "santa rosa" "new
 "united states" "alvarado" "texas" 4802260 
 ```
 
+git checkout main; uv run bna run-with compose "united states" "alvarado" "texas" 4802260 ran
+- 1.06 times faster than async
+- 1.19 times faster than threads
+
+| Command | Mean [s] | Min [s] | Max [s] | Relative |
+|:---|---:|---:|---:|---:|
+| `git checkout main; uv run bna run-with compose "united states" "alvarado" "texas" 4802260` | 129.014 | 129.014 | 129.014 | 1.00 |
+| `threads` | 153.231 | 153.231 | 153.231 | 1.19 |
+| `async` | 136.693 | 136.693 | 136.693 | 1.06 |
+
+
 ### Flagstaff, Arizona, United States
 
 ```
@@ -48,8 +59,8 @@ git checkout main; uv run bna run-with compose "united states" "santa rosa" "new
 ```
 
 git checkout main; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620 ran
-* 1.11 times slower than async
-* 2.02 times faster than threads
+- 1.11 times slower than async
+- 2.02 times faster than threads
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
