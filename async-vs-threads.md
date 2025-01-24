@@ -10,7 +10,7 @@ hyperfine \
 --runs 1 \
 --export-markdown async-vs-threads.md \
 --reference \
-'git checkout main; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670' \
+'git checkout with-1-core; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670' \
 -n threads \
 -n async \
 -L ref with-threads,with-asyncio \
