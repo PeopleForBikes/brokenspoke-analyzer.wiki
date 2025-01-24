@@ -83,6 +83,17 @@ git checkout main; uv run bna run-with compose "united states" "flagstaff" "ariz
 "united states" "alvarado" "texas" 4802260 
 ```
 
+git checkout with-8-cores; uv run bna run-with compose "united states" "alvarado" "texas" 4802260 ran
+- 1.01 times slower than threads
+- 1.04 times faster than async
+
+| Command | Mean [s] | Min [s] | Max [s] | Relative |
+|:---|---:|---:|---:|---:|
+| `git checkout with-8-cores; uv run bna run-with compose "united states" "alvarado" "texas" 4802260` | 126.777 | 126.777 | 126.777 | 1.01 |
+| `threads` | 125.531 | 125.531 | 125.531 | 1.00 |
+| `async` | 132.260 | 132.260 | 132.260 | 1.05 |
+
+
 ### Flagstaff, Arizona, United States
 
 ```
