@@ -44,6 +44,22 @@ hyperfine \
 'git checkout {ref}; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670'
 ```
 
+git checkout with-1-core; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670 ran
+- 1.16 times slower than with-8-cores
+- 1.04 times slower than with-asyncio-8-cores
+- 1.04 times slower than with-threads-8-cores
+- 1.02 times faster than with-asyncio
+- 1.41 times faster than with-threads
+
+| Command | Mean [s] | Min [s] | Max [s] | Relative |
+|:---|---:|---:|---:|---:|
+| `git checkout with-1-core; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670` | 43.538 | 43.538 | 43.538 | 1.16 |
+| `with-threads` | 61.286 | 61.286 | 61.286 | 1.63 |
+| `with-asyncio` | 44.542 | 44.542 | 44.542 | 1.19 |
+| `with-8-cores` | 37.530 | 37.530 | 37.530 | 1.00 |
+| `with-threads-8-cores` | 41.936 | 41.936 | 41.936 | 1.12 |
+| `with-asyncio-8-cores` | 41.845 | 41.845 | 41.845 | 1.11 |
+
 
 
 ### Alvarado, Texas, United States
