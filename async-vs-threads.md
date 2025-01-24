@@ -43,6 +43,13 @@ hyperfine \
 "united states" "flagstaff" "arizona" 0423620 
 ```
 
+| Command | Mean [s] | Min [s] | Max [s] | Relative |
+|:---|---:|---:|---:|---:|
+| `git checkout main; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620` | 691.361 | 691.361 | 691.361 | 1.11 |
+| `threads` | 1398.529 | 1398.529 | 1398.529 | 2.25 |
+| `async` | 622.949 | 622.949 | 622.949 | 1.00 |
+
+
 ## Benchmarks - Database w/ 8 vCPU
 
 ### Santa Rosa, New Mexico, United States
