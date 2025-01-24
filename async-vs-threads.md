@@ -2,38 +2,11 @@
 
 Using [Hyperfine](https://github.com/sharkdp/hyperfine/tree/master) for benchmarking.
 
-### Command
-
-```bash
-uv run bna prepare all "united states" "santa rosa" "new mexico" 3570670 && \
-hyperfine \
---runs 1 \
---export-markdown async-vs-threads.md \
---reference \
-'git checkout with-1-core; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670' \
--n threads \
--n async \
--L ref with-threads,with-asyncio \
-'git checkout {ref}; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670'
-```
-
-```bash
-uv run bna prepare all "united states" "santa rosa" "new mexico" 3570670 && \
-hyperfine \
---runs 1 \
---export-markdown async-vs-threads.md \
---reference \
-'git checkout with-1-core; uv run bna run-with compose "united states" "santa rosa" "new mexico" 0423620' \
--L ref with-threads,with-asyncio,with-8-cores,with-threads-8-cores,with-asyncio-8-cores \
--n {ref} \
-'git checkout {ref}; uv run bna run-with compose "united states" "santa rosa" "new mexico" 0423620'
-```
-
-## Benchmarks - Database w/ 1 vCPU
+## Benchmarks
 
 ### Santa Rosa, New Mexico, United States
 
-```
+```bash
 hyperfine \
 --runs 1 \
 --export-markdown async-vs-threads.md \
@@ -60,61 +33,6 @@ git checkout with-1-core; uv run bna run-with compose "united states" "santa ros
 | `with-threads-8-cores` | 41.936 | 41.936 | 41.936 | 1.12 |
 | `with-asyncio-8-cores` | 41.845 | 41.845 | 41.845 | 1.11 |
 
-
-
-### Alvarado, Texas, United States
-
-```
-"united states" "alvarado" "texas" 4802260 
-```
-
-git checkout main; uv run bna run-with compose "united states" "alvarado" "texas" 4802260 ran
-- 1.06 times faster than async
-- 1.19 times faster than threads
-
-| Command | Mean [s] | Min [s] | Max [s] | Relative |
-|:---|---:|---:|---:|---:|
-| `git checkout main; uv run bna run-with compose "united states" "alvarado" "texas" 4802260` | 129.014 | 129.014 | 129.014 | 1.00 |
-| `threads` | 153.231 | 153.231 | 153.231 | 1.19 |
-| `async` | 136.693 | 136.693 | 136.693 | 1.06 |
-
-
-### Flagstaff, Arizona, United States
-
-```
-"united states" "flagstaff" "arizona" 0423620 
-```
-
-git checkout main; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620 ran
-- 1.11 times slower than async
-- 2.02 times faster than threads
-
-| Command | Mean [s] | Min [s] | Max [s] | Relative |
-|:---|---:|---:|---:|---:|
-| `git checkout main; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620` | 691.361 | 691.361 | 691.361 | 1.11 |
-| `threads` | 1398.529 | 1398.529 | 1398.529 | 2.25 |
-| `async` | 622.949 | 622.949 | 622.949 | 1.00 |
-
-
-## Benchmarks - Database w/ 8 vCPU
-
-### Santa Rosa, New Mexico, United States
-
-```
-"united states" "santa rosa" "new mexico" 3570670
-```
-
-git checkout with-8-cores; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670 ran
-- 1.04 times faster than threads
-- 1.09 times faster than async
-
-| Command | Mean [s] | Min [s] | Max [s] | Relative |
-|:---|---:|---:|---:|---:|
-| `git checkout with-8-cores; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670` | 36.925 | 36.925 | 36.925 | 1.00 |
-| `threads` | 38.305 | 38.305 | 38.305 | 1.04 |
-| `async` | 40.395 | 40.395 | 40.395 | 1.09 |
-
-
 ### Alvarado, Texas, United States
 
 ```
@@ -134,16 +52,30 @@ git checkout with-8-cores; uv run bna run-with compose "united states" "alvarado
 
 ### Flagstaff, Arizona, United States
 
-```
-"united states" "flagstaff" "arizona" 0423620 
+```bash
+hyperfine \
+--runs 1 \
+--export-markdown async-vs-threads.md \
+--reference \
+'git checkout with-1-core; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620' \
+-L ref with-threads,with-asyncio,with-8-cores,with-threads-8-cores,with-asyncio-8-cores \
+-n {ref} \
+'git checkout {ref}; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620'
 ```
 
-git checkout with-8-cores; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620 ran
-- 3.23 times slower than threads
-- 1.17 times slower than async
+git checkout with-1-core; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620 ran
+- 3.25 times slower than with-threads-8-cores
+- 1.18 times slower than with-asyncio-8-cores
+- 1.18 times slower than with-asyncio
+- 1.02 times slower than with-8-cores
+- 2.11 times faster than with-threads
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
-| `git checkout with-8-cores; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620` | 701.754 | 701.754 | 701.754 | 3.23 |
-| `threads` | 217.334 | 217.334 | 217.334 | 1.00 |
-| `async` | 601.975 | 601.975 | 601.975 | 2.77 |
+| `git checkout with-1-core; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620` | 710.601 | 710.601 | 710.601 | 3.25 |
+| `with-threads` | 1502.558 | 1502.558 | 1502.558 | 6.87 |
+| `with-asyncio` | 603.139 | 603.139 | 603.139 | 2.76 |
+| `with-8-cores` | 698.492 | 698.492 | 698.492 | 3.19 |
+| `with-threads-8-cores` | 218.683 | 218.683 | 218.683 | 1.00 |
+| `with-asyncio-8-cores` | 599.760 | 599.760 | 599.760 | 2.74 |
+
