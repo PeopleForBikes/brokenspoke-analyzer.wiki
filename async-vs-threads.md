@@ -1,27 +1,64 @@
 ## Requirements and setup
 
-## Benchmarks
+Using [Hyperfine](https://github.com/sharkdp/hyperfine/tree/master) for benchmarking.
 
-### Flagstaff, Arizona, United states
+### Command
 
 ```bash
-uv run bna prepare all "united states" "flagstaff" "arizona" 0423620 --output-dir data && \
+uv run bna prepare all "united states" "santa rosa" "new mexico" 3570670 && \
 hyperfine \
 --runs 1 \
 --export-markdown async-vs-threads.md \
---prepare 'git checkout main' \
 --reference \
-'uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620' \
---prepare 'git checkout with-threads' \
+'git checkout main; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670' \
 -n threads \
-'uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620' \
---prepare 'git checkout with-asyncio' \
 -n async \
-'uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620'
+-L ref with-threads,with-asyncio \
+'git checkout {ref}; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670'
+```
+
+## Benchmarks - Database w/ 1 vCPU
+
+### Santa Rosa, New Mexico, United States
+
+```
+"united states" "santa rosa" "new mexico" 3570670
 ```
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
-| `uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620` | 685.182 | 685.182 | 685.182 | 1.14 |
-| `threads` | 1519.447 | 1519.447 | 1519.447 | 2.52 |
-| `async` | 603.359 | 603.359 | 603.359 | 1.00 |
+| `git checkout main; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670` | 41.160 | 41.160 | 41.160 | 1.00 |
+| `threads` | 54.818 | 54.818 | 54.818 | 1.33 |
+| `async` | 45.636 | 45.636 | 45.636 | 1.11 |
+
+### Alvarado, Texas, United States
+
+```
+"united states" "alvarado" "texas" 4802260 
+```
+
+### Flagstaff, Arizona, United States
+
+```
+"united states" "flagstaff" "arizona" 0423620 
+```
+
+## Benchmarks - Database w/ 8 vCPU
+
+### Santa Rosa, New Mexico, United States
+
+```
+"united states" "santa rosa" "new mexico" 3570670
+```
+
+### Alvarado, Texas, United States
+
+```
+"united states" "alvarado" "texas" 4802260 
+```
+
+### Flagstaff, Arizona, United States
+
+```
+"united states" "flagstaff" "arizona" 0423620 
+```
