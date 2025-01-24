@@ -25,6 +25,10 @@ hyperfine \
 "united states" "santa rosa" "new mexico" 3570670
 ```
 
+git checkout main; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670 ran
+* 1.11 times faster than async
+* 1.33 times faster than threads
+
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
 | `git checkout main; uv run bna run-with compose "united states" "santa rosa" "new mexico" 3570670` | 41.160 | 41.160 | 41.160 | 1.00 |
@@ -42,6 +46,10 @@ hyperfine \
 ```
 "united states" "flagstaff" "arizona" 0423620 
 ```
+
+git checkout main; uv run bna run-with compose "united states" "flagstaff" "arizona" 0423620 ran
+* 1.11 times slower than async
+* 2.02 times faster than threads
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
