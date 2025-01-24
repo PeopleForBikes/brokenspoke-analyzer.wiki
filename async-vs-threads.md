@@ -36,19 +36,31 @@ git checkout with-1-core; uv run bna run-with compose "united states" "santa ros
 ### Alvarado, Texas, United States
 
 ```
-"united states" "alvarado" "texas" 4802260 
+hyperfine \
+--runs 1 \
+--export-markdown async-vs-threads.md \
+--reference \
+'git checkout with-1-core; uv run bna run-with compose "united states" "alvarado" "texas" 4802260' \
+-L ref with-threads,with-asyncio,with-8-cores,with-threads-8-cores,with-asyncio-8-cores \
+-n {ref} \
+'git checkout {ref}; uv run bna run-with compose "united states" "alvarado" "texas" 4802260'
 ```
 
-git checkout with-8-cores; uv run bna run-with compose "united states" "alvarado" "texas" 4802260 ran
-- 1.01 times slower than threads
-- 1.04 times faster than async
+git checkout with-1-core; uv run bna run-with compose "united states" "alvarado" "texas" 4802260 ran
+- 1.02 times slower than with-8-cores
+- 1.03 times faster than with-threads-8-cores
+- 1.05 times faster than with-asyncio-8-cores
+- 1.08 times faster than with-asyncio
+- 1.24 times faster than with-threads
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
-| `git checkout with-8-cores; uv run bna run-with compose "united states" "alvarado" "texas" 4802260` | 126.777 | 126.777 | 126.777 | 1.01 |
-| `threads` | 125.531 | 125.531 | 125.531 | 1.00 |
-| `async` | 132.260 | 132.260 | 132.260 | 1.05 |
-
+| `git checkout with-1-core; uv run bna run-with compose "united states" "alvarado" "texas" 4802260` | 127.910 | 127.910 | 127.910 | 1.02 |
+| `with-threads` | 158.858 | 158.858 | 158.858 | 1.26 |
+| `with-asyncio` | 137.751 | 137.751 | 137.751 | 1.09 |
+| `with-8-cores` | 125.935 | 125.935 | 125.935 | 1.00 |
+| `with-threads-8-cores` | 131.445 | 131.445 | 131.445 | 1.04 |
+| `with-asyncio-8-cores` | 134.471 | 134.471 | 134.471 | 1.07 |
 
 ### Flagstaff, Arizona, United States
 
