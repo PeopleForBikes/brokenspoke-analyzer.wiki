@@ -2,6 +2,14 @@
 
 Using [Hyperfine](https://github.com/sharkdp/hyperfine/tree/master) for benchmarking.
 
+Using the following branches:
+- with-1-core: the main branch with the compose file locked to 1 core for the database
+- with-threads: Mitchell's thread experiment, locked to 1 core
+- with-asyncio: Rémy's asyncio experiment locked to 1 core
+- with-8-cores: the main branch with the compose file locked to 8 cores for the database
+- with-threads-8-cores: Mitchell's thread experiment, locked to 8 cores
+- with-asyncio-8-cores: Mitchell's thread experiment, locked to 8 cores
+
 ## Benchmarks
 
 ### Santa Rosa, New Mexico, United States
