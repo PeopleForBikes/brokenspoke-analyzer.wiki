@@ -1,6 +1,4 @@
-Given the fact that we cannot replay the modular BNA on all the cities that currently exist in the City Ratings, we decided to look for some cities with relevant features to validate the new design/components of the modular BNA.
-
-For a city to be validated, the delta between the original BNA and the modular BNA must be lower than or equal to +/-0.10%.
+Here are the list of cities that we use to validate our changes in the brokenspoke-analyzer. Each city was chosen for a specific reason, which is documented on this page, alongside the rough time is takes to process on a M1 Mac. 
 
 ## Sizes
 
@@ -12,12 +10,6 @@ The sizes represent the duration of the tests.
 - 🟠 L: runs under 180 min (1/8 day)
 - 🔴 XL: runs under 360 min (1/4 day)
 - 🟣 XXL: runs under 720 min (1/2 day)
-
-## Results
-
-Tests that complete receive either a valid(✅) or a failed(❌) mark, showing whether or not they completed with an acceptable delta. The tests that do not complete receive a construction(🚧) mark, depicting the fact that they are still being worked on.
-
-The results of the main test suite are stored in this repository under the directory `compare-results/<version>`. The version number is composed of 3 parts: `<year><day of the year>[.<revision>]`. The last part is optional and should be omitted if it is a zero(`0`).
 
 ## Test suite
 
