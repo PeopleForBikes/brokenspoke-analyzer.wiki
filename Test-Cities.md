@@ -22,13 +22,13 @@ Ideally, all the tests in this suite should be of size XS(🔵) or S(🟢).
 | # | Size | City | State | Country | Reason | Duration |
 |:-:|:-:|---|---|:-:|---|---:|
 | 01 | 🔵 | Provincetown | Massachusetts | 🇺🇸 | This is the US city with the highest score in the city rating. It is also small enough to run the tests in a few minutes. | 4 min |
-| 02 | 🔵 | Orange | New South Wales | 🇦🇺 | Australia has unusual ways of defining city boundaries, so alignment w/ OpenStreetMap named areas could be a challenge. | 5 min |
+| 02 | 🔵 | Orange | Australia (New South Wales) | 🇦🇺 | Australia has unusual ways of defining city boundaries, so alignment w/ OpenStreetMap named areas could be a challenge. | 5 min |
 | 03 | 🔵 | Rehoboth Beach | Deleware | 🇺🇸 | Contains ocean within city boundary so would interact with `water blocks` census file. | 3 min |
 | 04 | 🟢 | Cañon City | Colorado | 🇺🇸 | Letter w/ tilde. | 6 min |
 | 05 | 🔵 | Crested Butte | Colorado | 🇺🇸 | The city has a space in its name. | 4 min |
 | 06 | 🔵 | Santa Rosa | New Mexico | 🇺🇸 | The city and the state have a space in their names. | 3 min |
 | 07 | 🔵 | L'Ancienne-Lorette | Québec | 🇨🇦 | Apostrophe, dash, accent in name. | 2 min |
-| 08 | 🟡 | Chambéry | - | 🇫🇷 | Accented letter. | 15 min |
+| 08 | 🟡 | Chambéry | Rhone-Alpes | 🇫🇷 | Accented letter. | 15 min |
 | 09 | 🟢 | Jackson | Wyoming | 🇺🇸 | Local speed default of 25 mph that is different from the state's (30 mph) | 5 min |
 | 10 | 🟡 | Port Townsend | Washington | 🇺🇸 | Water and coastline within the city boundary | 15 min |
 | 11 | 🟢 | Alvarado | Texas | 🇺🇸 | Two distinct polygons forming the city boundary | 14 min |
@@ -41,6 +41,6 @@ These cities are also interesting, but were removed from the main test suite due
 | # | Size | City | State | Country | Reason | Duration |
 |:-:|:-:|---|---|:-:|---|---:|
 | 01 | 🟣 | Washington | DC | 🇺🇸 | A very multi-modal city which is often recommended in PostGIS tutorials due to its completeness. Also it is not a "true" US state, therefore it is another edge case. | 12 hr |
-| 02 | 🔴 | Valencia | - | 🇪🇸 | A non-US city with a fantastic bike network. | 4 hr |
-| 03 | 🟡 | Flagstaff | Arizona | 🇺🇸 | It was part of our initial test suite. Small enough, but quite complete. | 35 min |
+| 02 | 🔴 | Valencia | Valencia| 🇪🇸 | A non-US city with a fantastic bike network. | 4 hr |
+| 03 | 🟠 | Flagstaff | Arizona | 🇺🇸 | It was part of our initial test suite. Medium size and quite complete. | 35 min |
 | 04 | 🟡 | St. Louis Park | Minesota | 🇺🇸 | Punctuation in name. | 25 min |
