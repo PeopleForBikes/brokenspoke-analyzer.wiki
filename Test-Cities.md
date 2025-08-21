@@ -42,5 +42,5 @@ These cities are also interesting, but were removed from the main test suite due
 |:-:|:-:|---|---|:-:|---|---:|
 | 01 | 🟣 | Washington | DC | 🇺🇸 | A very multi-modal city which is often recommended in PostGIS tutorials due to its completeness. Also it is not a "true" US state, therefore it is another edge case. | 12 hr |
 | 02 | 🔴 | Valencia | Valencia| 🇪🇸 | A non-US city with a fantastic bike network. | 4 hr |
-| 03 | 🟠 | Flagstaff | Arizona | 🇺🇸 | It was part of our initial test suite. Medium size and quite complete. | 35 min |
+| 03 | 🟡 | Flagstaff | Arizona | 🇺🇸 | It was part of our initial test suite. Medium size and quite complete. | 35 min |
 | 04 | 🟡 | St. Louis Park | Minesota | 🇺🇸 | Punctuation in name. | 25 min |
